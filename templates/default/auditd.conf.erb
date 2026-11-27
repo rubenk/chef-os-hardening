@@ -22,8 +22,11 @@ log_group = <%= @log_group %>
 priority_boost = <%= @priority_boost %>
 freq = <%= @freq %>
 num_logs = <%= @num_logs %>
+<%# audit 3.0 merged the dispatcher into auditd and deprecated both options -%>
+<% if ::File.exist?(@dispatcher.to_s) -%>
 disp_qos = <%= @disp_qos %>
 dispatcher = <%= @dispatcher %>
+<% end -%>
 name_format = <%= @name_format %>
 max_log_file = <%= @max_log_file %>
 tcp_listen_queue = <%= @tcp_listen_queue %>
